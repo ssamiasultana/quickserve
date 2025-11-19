@@ -22,4 +22,11 @@ use App\Http\Controllers\WorkerController;
 
 
 
-Route::post('/workers', [WorkerController::class, 'createWorker']);
+//Route::post('/workers', [WorkerController::class, 'createWorker']);
+
+Route::controller(WorkerController::class)->group(function () {
+    Route::get('/getWorkers', 'getAllWorkers');
+    Route::post('/workers', 'createWorker');
+    Route::put('/workers/{id}','updateWorker');
+    Route::delete('deleteWorkers/{id}','deleteWorker');
+});
