@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WorkerController;
+
 
 
 // ---------- 🏠 Public Pages ----------
@@ -22,3 +24,5 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ---------- 🧰 Services ----------
 Route::resource('services', ServiceController::class);
+
+

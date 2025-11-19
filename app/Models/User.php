@@ -19,7 +19,6 @@ class User extends Authenticatable
         'address',
         'role',
         'skills',
-        'nid_number',
         'is_verified',
         'work_shift',
     ];

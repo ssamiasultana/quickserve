@@ -11,11 +11,23 @@ return new class extends Migration
      */
     public function up(): void
 {
-    Schema::table('users', function (Blueprint $table) {
-        $table->text('skills')->nullable();
-        $table->string('nid_number')->nullable();
-        $table->string('work_shift')->nullable();
-    });
+    Schema::create('workers', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique(); 
+            $table->string('phone')->nullable();
+
+            $table->string('age');
+            $table->string('image')->nullable(); 
+            $table->string('service_type'); 
+            $table->integer('expertise_of_service'); 
+            $table->string('shift');
+            $table->decimal('rating', 2, 1)->default(0);
+            $table->text('feedback')->nullable(); 
+            $table->boolean('is_active')->default(true);
+           
+            $table->timestamps();
+        });
 }
 
 public function down(): void
